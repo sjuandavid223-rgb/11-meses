@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Felices 11 Meses ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff4f81);
+    overflow:auto;
+    padding:15px;
+    position:relative;
+}
+
+.card{
+    width:420px;
+    min-height:750px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    position:relative;
+    z-index:2;
+}
+
+.heart{
+    font-size:55px;
+    animation:latido 1s infinite;
+}
+
+h1{
+    margin:10px 0 20px;
+    font-size:2.5rem;
+    line-height:1.1;
+}
+
+.imagenes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.imagenes img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+    border-radius:15px;
+    border:3px solid rgba(255,255,255,0.5);
+    transition:0.3s;
+}
+
+.imagenes img:hover{
+    transform:scale(1.03);
+}
+
+p{
+    font-size:1rem;
+    line-height:1.5;
+}
+
+button{
+    margin-top:20px;
+    padding:13px 28px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f81;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ffe3ec;
+}
+
+.mensaje{
+    margin-top:18px;
+    background:rgba(255,255,255,0.2);
+    padding:15px;
+    border-radius:15px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:0.5s;
+}
+
+.mostrar{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.corazon{
+    position:absolute;
+    color:white;
+    animation:subir 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes latido{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes subir{
+    0%{
+        transform:translateY(100vh) scale(0);
+    }
+
+    100%{
+        transform:translateY(-10vh) scale(1.5);
+    }
+}
+
+@media(max-width:500px){
+
+    .card{
+        width:100%;
+        min-height:auto;
+    }
+
+    h1{
+        font-size:2rem;
+    }
+
+    .imagenes img{
+        height:120px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>Felices 11 Meses Mi Amor</h1>
+
+    <div class="imagenes">
+
+        <img src="1img.jpeg">
+
+        <img src="2img.jpeg">
+
+        <img src="3img.jpeg">
+
+        <img src="4img.jpeg">
+
+    </div>
+
+    <p>
+        Gracias por cada momento bonito a tu lado ❤️
+        <br><br>
+        Estos 11 meses han sido especiales y bendecidos mi niña hermosa✨
+    </p>
+
+    <button onclick="mostrarMensaje()">
+        Presiona aquí 💌
+    </button>
+
+    <div class="mensaje" id="mensaje">
+        Je t'aime tellement Ma chérie ❤️✨
+    </div>
+
+</div>
+
+<script>
+
+function mostrarMensaje(){
+
+    const mensaje = document.getElementById("mensaje");
+
+    mensaje.classList.toggle("mostrar");
+
+}
+
+function crearCorazon(){
+
+    const corazon = document.createElement("div");
+
+    corazon.classList.add("corazon");
+
+    corazon.innerHTML = "❤";
+
+    corazon.style.left = Math.random() * 100 + "vw";
+
+    corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+
+        corazon.remove();
+
+    }, 6000);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
